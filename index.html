@@ -80,21 +80,45 @@ button:active {
 }
 
 .photo-frame {
+.photo-frame {
   width: min(90%, 420px);
-  padding: 10px;
-  background: linear-gradient(135deg,#fff,#d9a0a0,#fff0df);
-  border-radius: 25px;
-  box-shadow: 0 10px 35px #a65d6550;
-  margin: 15px auto;
+  margin: 45px auto;
+  padding: 18px;
+  position: relative;
+  border: 12px ridge #c89532;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle, #fff0b8 2px, transparent 4px),
+    linear-gradient(135deg, #fff0c2, #b77b19, #f9d978, #9c6414);
+  box-shadow:
+    0 0 15px #d9a441,
+    0 0 35px #b8860b,
+    0 15px 35px #70451b80;
+}
+
+.photo-frame::before {
+  content: "🌹 🌹 🌹 🌹 🌹";
+  display: block;
+  text-align: center;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.photo-frame::after {
+  content: "🌹 🌹 🌹 🌹 🌹";
+  display: block;
+  text-align: center;
+  font-size: 25px;
+  margin-top: 12px;
 }
 
 .photo-frame img {
   display: block;
   width: 100%;
-  height: auto;
   max-height: 65vh;
-  object-fit: contain;
-  border-radius: 18px;
+  object-fit: cover;
+  border: 4px solid #fff0c2;
+  border-radius: 8px;
 }
 
 .cake {
