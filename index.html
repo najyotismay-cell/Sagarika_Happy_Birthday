@@ -8,70 +8,66 @@
 
 <style>
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
   font-family: Georgia, serif;
+  background: linear-gradient(135deg,#fff8f3,#f9e0dc,#fcebdc);
+  color: #794c4b;
   text-align: center;
-  color: #70434b;
-  background: linear-gradient(135deg,#fff3ef,#f8d9d5,#fff0e8);
   overflow-x: hidden;
+  min-height: 100vh;
 }
 
 .page {
   display: none;
   min-height: 100vh;
-  padding: 35px 16px;
+  padding: 35px 18px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   animation: appear 1s ease;
 }
 
 .page.active {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
 }
 
 @keyframes appear {
-  from {opacity: 0; transform: translateY(15px);}
-  to {opacity: 1; transform: translateY(0);}
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
 }
 
 h1 {
-  color: #a65d65;
-  font-size: clamp(32px, 8vw, 46px);
+  color: #a65f63;
+  font-size: clamp(30px,7vw,48px);
+  margin-bottom: 20px;
+  text-shadow: 0 2px 8px #d9a6a680;
 }
 
 h2 {
-  color: #95565f;
+  color: #a65f63;
+  margin: 15px 0;
 }
 
 p {
-  line-height: 1.7;
-  font-size: 17px;
-}
-
-.card {
-  background: #fffaf7e8;
-  width: min(92%, 500px);
-  padding: 25px;
-  margin: 15px auto;
-  border-radius: 25px;
-  box-shadow: 0 8px 28px #a65d6530;
+  line-height: 1.8;
+  font-size: 18px;
 }
 
 button {
   border: none;
+  padding: 14px 27px;
+  margin: 20px 8px;
   border-radius: 35px;
-  padding: 15px 28px;
-  margin: 12px;
+  background: linear-gradient(135deg,#b87972,#e6b58d,#b87972);
   color: white;
   font-size: 17px;
-  font-family: Georgia, serif;
-  background: linear-gradient(135deg,#b66d75,#e0a6a0);
-  box-shadow: 0 5px 18px #a65d6540;
+  font-weight: bold;
+  box-shadow: 0 5px 18px #a65f6355;
   cursor: pointer;
 }
 
@@ -79,17 +75,28 @@ button:active {
   transform: scale(.96);
 }
 
+/* OPEN ME */
+.envelope {
+  font-size: 100px;
+  margin-bottom: 15px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% {transform:scale(1.12);}
+}
+
+/* GOLDEN PHOTO FRAME */
 .photo-frame {
-.photo-frame {
-  width: min(90%, 420px);
-  margin: 45px auto;
-  padding: 18px;
+  width: min(90%,420px);
+  margin: 35px auto;
+  padding: 15px;
   position: relative;
   border: 12px ridge #c89532;
   border-radius: 22px;
-  background:
-    radial-gradient(circle, #fff0b8 2px, transparent 4px),
-    linear-gradient(135deg, #fff0c2, #b77b19, #f9d978, #9c6414);
+  background: linear-gradient(
+    135deg,#fff0c2,#b77b19,#f9d978,#9c6414
+  );
   box-shadow:
     0 0 15px #d9a441,
     0 0 35px #b8860b,
@@ -97,18 +104,16 @@ button:active {
 }
 
 .photo-frame::before {
-  content: "🌹 🌹 🌹 🌹 🌹";
+  content: "🌹 ✨ 🌹 ✨ 🌹";
   display: block;
-  text-align: center;
-  font-size: 25px;
+  font-size: 23px;
   margin-bottom: 12px;
 }
 
 .photo-frame::after {
-  content: "🌹 🌹 🌹 🌹 🌹";
+  content: "🌹 ✨ 🌹 ✨ 🌹";
   display: block;
-  text-align: center;
-  font-size: 25px;
+  font-size: 23px;
   margin-top: 12px;
 }
 
@@ -116,167 +121,155 @@ button:active {
   display: block;
   width: 100%;
   max-height: 65vh;
-  object-fit: cover;
+  object-fit: contain;
   border: 4px solid #fff0c2;
   border-radius: 8px;
+  background: #fff0c2;
 }
 
-.cake {
-  font-size: 95px;
-  animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-  50% {transform: translateY(-12px);}
-}
-
-.letter {
-  text-align: left;
-  line-height: 2;
-}
-
-.flying {
+/* FLYING HEARTS AND BUTTERFLIES */
+.floating {
   position: fixed;
   bottom: -50px;
-  z-index: 10;
   pointer-events: none;
-  animation: fly 9s linear forwards;
+  z-index: 10;
+  animation: flyUp linear forwards;
 }
 
-@keyframes fly {
-  0% {transform: translateY(0) rotate(0deg); opacity: 0;}
-  10% {opacity: 1;}
-  100% {transform: translateY(-115vh) rotate(360deg); opacity: 0;}
+@keyframes flyUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {opacity:1;}
+  100% {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 
-.music-control {
-  position: fixed;
-  top: 10px;
-  right: 10px;
-  z-index: 20;
-  background: #fffaf0;
-  color: #95565f;
-  padding: 8px 12px;
-  border-radius: 25px;
-  font-size: 13px;
-  box-shadow: 0 3px 12px #0002;
+/* BIRTHDAY CAKE */
+.cake {
+  font-size: 115px;
+  margin: 20px;
+  filter: drop-shadow(0 8px 10px #a65f6344);
 }
 
-#music {
-  display: none;
+/* LOVE LETTER */
+.letter {
+  max-width: 600px;
+  background: #fffaf5;
+  padding: 28px 22px;
+  border: 2px solid #d5a17e;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #a65f6333;
+  line-height: 2;
+  font-size: 18px;
 }
 
-footer {
-  padding: 20px;
-  color: #95565f;
+.small {
+  font-size: 14px;
+  margin-top: 15px;
 }
 </style>
 </head>
 
 <body>
 
-<audio id="music" loop>
+<!-- HIDDEN BACKGROUND MUSIC: NO VISIBLE PLAYER ICON -->
+<audio id="music" loop preload="auto" hidden>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<div class="music-control" id="musicControl" style="display:none">
-  🎵 <span id="musicStatus">Music playing</span>
-  <button onclick="toggleMusic()" style="padding:6px 10px;margin:3px;font-size:12px">
-    Pause / Play
-  </button>
-</div>
-
-<!-- PAGE 1 -->
+<!-- PAGE 1: OPEN ME -->
 <section class="page active" id="page1">
-  <div style="font-size:75px">💗</div>
-  <h1>A Little Surprise!</h1>
-  <p>Someone special has a beautiful surprise waiting for her...</p>
-  <div class="card">
-    <h2>Dear Sagarika ❤️</h2>
-    <p>Are you ready to open your birthday surprise?</p>
-    <button onclick="openSurprise()">OPEN ME 💌</button>
-  </div>
-  <p>Made with love by Jyotismay ✨</p>
+  <div class="envelope">💌</div>
+  <h1>A Special Surprise</h1>
+  <p>Someone has prepared something beautiful for you...</p>
+  <h2>For My Dear Sagarika ❤️</h2>
+  <button onclick="openSurprise()">OPEN ME 💌</button>
+  <p class="small">Made with endless love by Jyotismay</p>
 </section>
 
-<!-- PAGE 2 -->
+<!-- PAGE 2: HER PHOTO -->
 <section class="page" id="page2">
-  <h1>Happy Birthday<br>Sagarika! ❤️</h1>
-  <p>A special day for my special person ✨</p>
+  <h1>Happy Birthday Sagarika! 🎂</h1>
+  <p>Today is all about your beautiful smile ❤️</p>
 
   <div class="photo-frame">
     <img src="sagarika.jpg" alt="Sagarika's beautiful photo">
   </div>
 
-  <h2>My Beautiful Girl 💗</h2>
-  <p>May your smile shine brighter every day!</p>
-
-  <button onclick="nextPage(3)">Next Surprise 💕</button>
+  <h2>My Beautiful Birthday Girl 🌹</h2>
+  <p>You make every moment more special.</p>
+  <button onclick="nextPage(3)">Next Surprise 💝</button>
 </section>
 
-<!-- PAGE 3 -->
+<!-- PAGE 3: BIRTHDAY CAKE -->
 <section class="page" id="page3">
-  <div class="card">
-    <h1>Your Birthday Cake 🎂</h1>
-    <div class="cake">🎂</div>
-    <h2>Make a beautiful wish!</h2>
-    <p>Close your eyes and wish for something wonderful.</p>
-    <button onclick="blowCandles()">Blow the Candles 🕯️</button>
-    <p id="cakeMessage"></p>
-  </div>
-  <button onclick="nextPage(4)">Next Surprise 💗</button>
+  <h1>Make A Wish! ✨</h1>
+  <p>A special birthday cake just for you.</p>
+
+  <div class="cake" id="cake">🎂</div>
+
+  <h2 id="cakeMessage">Close your eyes and make a wish! 💗</h2>
+
+  <button onclick="blowCandle()">Blow The Candle 🕯️</button>
+  <button onclick="nextPage(4)">Next ❤️</button>
 </section>
 
-<!-- PAGE 4 -->
+<!-- PAGE 4: LOVE LETTER -->
 <section class="page" id="page4">
-  <div class="card">
-    <h1>A Little Love Letter 💌</h1>
-    <p>Something special from my heart...</p>
-    <button onclick="showLetter()">Open Your Letter 💗</button>
+  <h1>A Letter For You 💌</h1>
 
-    <div class="letter" id="letter" style="display:none">
-      <p>Dear Sagarika, ❤️</p>
+  <div class="letter">
+    <h2>My Dear Sagarika ❤️</h2>
 
-      <p>
-        Happy Birthday! You are someone truly special.
-        Your smile makes ordinary moments beautiful.
-        I wish you endless happiness, success, love
-        and beautiful memories.
-      </p>
+    On your special day, I just want to tell you
+    how precious you are.
 
-      <p>
-        May every dream in your heart come true.
-        Keep smiling, keep shining and always be happy.
-      </p>
+    <br><br>
 
-      <p>With lots of love,</p>
-      <h2>Jyotismay ❤️</h2>
-    </div>
+    May your life always be filled with happiness,
+    love, beautiful memories and endless smiles.
+
+    <br><br>
+
+    You deserve all the beautiful things this world
+    has to offer. Keep smiling and shining every day.
+
+    <br><br>
+
+    Happy Birthday, my special person! 🌹
+
+    <br><br>
+
+    With lots of love,<br>
+    <b>Jyotismay ❤️</b>
   </div>
 
-  <button onclick="nextPage(5)">Final Surprise 🎀</button>
+  <button onclick="nextPage(5)">One Last Surprise 💖</button>
 </section>
 
-<!-- PAGE 5 -->
+<!-- PAGE 5: FINAL WISH -->
 <section class="page" id="page5">
-  <div style="font-size:75px">🎉💖🎂</div>
-  <h1>Happy Birthday<br>Sagarika!</h1>
+  <div style="font-size:85px;">🎉💗🎂</div>
 
-  <div class="card">
-    <h2>Stay Happy, Always! 🌹</h2>
-    <p>
-      May your life be filled with beautiful moments,
-      unlimited smiles and wonderful dreams.
-    </p>
-    <h2>With Love, Jyotismay ❤️</h2>
-  </div>
+  <h1>Happy Birthday Sagarika!</h1>
 
-  <button onclick="nextPage(2)">See Again 💕</button>
-  <footer>Made with ❤️ just for Sagarika</footer>
+  <p>
+    May your every dream come true.<br>
+    May your smile never fade.<br>
+    May every day bring you happiness.
+  </p>
+
+  <h2>Forever Special ❤️</h2>
+  <h2>From Jyotismay 🌹</h2>
+
+  <button onclick="nextPage(2)">See Your Photo Again 📸</button>
 </section>
 
 <script>
-let currentPage = 1;
 const music = document.getElementById("music");
 
 function showPage(number) {
@@ -285,77 +278,71 @@ function showPage(number) {
   });
 
   document.getElementById("page" + number).classList.add("active");
-  currentPage = number;
   window.scrollTo(0, 0);
 }
 
 function openSurprise() {
   showPage(2);
 
-  // Music starts directly after the visitor clicks Open Me.
-  music.play().then(() => {
-    document.getElementById("musicControl").style.display = "block";
-    document.getElementById("musicStatus").textContent = "Music playing";
-  }).catch(() => {
-    document.getElementById("musicControl").style.display = "block";
-    document.getElementById("musicStatus").textContent = "Tap Play";
+  music.play().catch(() => {
+    console.log("Music could not start. Check music.mp3.");
   });
 
-  for (let i = 0; i < 25; i++) {
-    createFlying();
-  }
+  createFlying();
 }
 
 function nextPage(number) {
   showPage(number);
-  for (let i = 0; i < 12; i++) {
-    createFlying();
-  }
+  createFlying();
 }
 
-function toggleMusic() {
-  if (music.paused) {
-    music.play().then(() => {
-      document.getElementById("musicStatus").textContent = "Music playing";
-    }).catch(() => {
-      document.getElementById("musicStatus").textContent = "Tap Play";
-    });
-  } else {
-    music.pause();
-    document.getElementById("musicStatus").textContent = "Music paused";
-  }
+function blowCandle() {
+  document.getElementById("cake").textContent = "🎂✨";
+  document.getElementById("cakeMessage").textContent =
+    "Your wish is on its way! Happy Birthday Sagarika! ❤️";
+
+  createFlying();
 }
 
-function blowCandles() {
-  document.getElementById("cakeMessage").innerHTML =
-    "✨ Wish granted! May all your dreams come true! ❤️";
-
-  for (let i = 0; i < 35; i++) {
-    createFlying();
-  }
-}
-
-function showLetter() {
-  document.getElementById("letter").style.display = "block";
-}
-
+/* FLYING BUTTERFLIES AND HEARTS */
 function createFlying() {
-  const item = document.createElement("div");
-  item.className = "flying";
+  const emojis = ["🦋","💗","💕","🌹","✨","💖"];
 
-  const emojis = ["🦋","💗","💕","💖","❤️","✨","🌸","💝","😘"];
-  item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+  for (let i = 0; i < 15; i++) {
+    const item = document.createElement("div");
+    item.className = "floating";
+    item.textContent = emojis[
+      Math.floor(Math.random() * emojis.length)
+    ];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (20 + Math.random() * 25) + "px";
+    item.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 12000);
+  }
+}
+
+/* CONTINUOUS FLOATING DECORATIONS */
+setInterval(() => {
+  const emojis = ["🦋","💗","💕","✨"];
+  const item = document.createElement("div");
+
+  item.className = "floating";
+  item.textContent = emojis[
+    Math.floor(Math.random() * emojis.length)
+  ];
 
   item.style.left = Math.random() * 100 + "vw";
-  item.style.fontSize = (22 + Math.random() * 25) + "px";
-  item.style.animationDuration = (6 + Math.random() * 6) + "s";
+  item.style.fontSize = (18 + Math.random() * 20) + "px";
+  item.style.animationDuration = (7 + Math.random() * 5) + "s";
 
   document.body.appendChild(item);
-  setTimeout(() => item.remove(), 12000);
-}
 
-// Floating butterflies and hearts
-setInterval(createFlying, 800);
+  setTimeout(() => item.remove(), 13000);
+}, 900);
 </script>
 
 </body>
